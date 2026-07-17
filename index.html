@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Андрей — Founder & Lead Engineer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            dark: '#0a0a0f',
+            card: '#13131a',
+            accent: '#22d3ee',
+            muted: '#94a3b8',
+          },
+          animation: {
+            'blob': 'blob 7s infinite',
+            'fade-in': 'fadeIn 1s ease-out forwards',
+          },
+          keyframes: {
+            blob: {
+              '0%': { transform: 'translate(0px, 0px) scale(1)' },
+              '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+              '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+              '100%': { transform: 'translate(0px, 0px) scale(1)' },
+            },
+            fadeIn: {
+              '0%': { opacity: '0', transform: 'translateY(20px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #0a0a0f; color: #f8fafc; }
+    .glass { background: rgba(19, 19, 26, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.05); }
+    .glow { box-shadow: 0 0 40px rgba(34, 211, 238, 0.15); }
+    .gradient-text { background: linear-gradient(135deg, #22d3ee 0%, #a855f7 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .cursor::after { content: '|'; animation: blink 1s infinite; }
+    @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- Background -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+    <div class="absolute top-0 left-1/4 w-96 h-96 bg-cyan-500/20 rounded-full mix-blend-screen filter blur-[100px] animate-blob"></div>
+    <div class="absolute top-1/3 right-1/4 w-96 h-96 bg-purple-500/20 rounded-full mix-blend-screen filter blur-[100px] animate-blob" style="animation-delay: 2s"></div>
+    <div class="absolute bottom-0 left-1/3 w-96 h-96 bg-pink-500/20 rounded-full mix-blend-screen filter blur-[100px] animate-blob" style="animation-delay: 4s"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="fixed top-0 left-0 right-0 z-50 glass">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#" class="font-mono font-medium text-lg gradient-text">andrey.dev</a>
+      <nav class="hidden md:flex gap-8 text-sm font-medium text-muted">
+        <a href="#about" class="hover:text-white transition-colors">Обо мне</a>
+        <a href="#projects" class="hover:text-white transition-colors">Проекты</a>
+        <a href="#skills" class="hover:text-white transition-colors">Скиллы</a>
+        <a href="#contact" class="hover:text-white transition-colors">Контакты</a>
+      </nav>
+      <a href="#contact" class="px-4 py-2 text-sm font-medium bg-cyan-500/10 text-accent border border-cyan-500/30 rounded-lg hover:bg-cyan-500/20 transition-all">
+        Связаться
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="min-h-screen flex items-center justify-center px-6 pt-16">
+    <div class="max-w-4xl mx-auto text-center">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-muted mb-6 animate-fade-in">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        Open for collaborations
+      </div>
+      <h1 class="text-5xl md:text-7xl font-bold tracking-tight mb-6 animate-fade-in" style="animation-delay: 0.1s">
+        Андрей
+      </h1>
+      <p class="text-xl md:text-2xl text-muted font-light mb-8 h-8 animate-fade-in" style="animation-delay: 0.2s">
+        <span id="typing" class="font-mono gradient-text cursor"></span>
+      </p>
+      <p class="text-base md:text-lg text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed animate-fade-in" style="animation-delay: 0.3s">
+        Founder & Lead Engineer. Строю SaaS-платформы, Telegram-экосистемы и автоматизацию 
+        для бизнеса. Верю в код, который решает задачи, а не создаёт их.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in" style="animation-delay: 0.4s">
+        <a href="#projects" class="px-8 py-3 bg-gradient-to-r from-cyan-500 to-purple-500 text-white font-medium rounded-lg hover:opacity-90 transition-opacity">
+          Посмотреть проекты
+        </a>
+        <a href="#contact" class="px-8 py-3 glass text-white font-medium rounded-lg hover:bg-white/5 transition-all">
+          Обсудить задачу
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="py-24 px-6">
+    <div class="max-w-4xl mx-auto">
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div class="space-y-6">
+          <span class="text-accent font-mono text-sm">Обо мне</span>
+          <h2 class="text-3xl md:text-4xl font-bold leading-tight">
+            Из идеи в продукт — <span class="gradient-text">один человек-оркестр</span>
+          </h2>
+          <p class="text-slate-400 leading-relaxed">
+            Более 5 лет в разработке. Прошёл путь от фриланса до собственной SaaS-платформы. 
+            Понимаю бизнес с точки зрения продукта: не просто пишу код, а строю системы, 
+            которые масштабируются и приносят деньги.
+          </p>
+          <p class="text-slate-400 leading-relaxed">
+            Специализируюсь на Telegram-ботах, интеграциях, Docker-инфраструктуре и 
+            современном фронтенде. Сейчас развиваю BotForge SaaS и помогаю бизнесам 
+            автоматизировать процессы.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="glass rounded-2xl p-6 glow">
+            <div class="text-3xl font-bold gradient-text">5+</div>
+            <div class="text-sm text-muted mt-2">Лет в разработке</div>
+          </div>
+          <div class="glass rounded-2xl p-6 glow">
+            <div class="text-3xl font-bold gradient-text">10+</div>
+            <div class="text-sm text-muted mt-2">Проектов</div>
+          </div>
+          <div class="glass rounded-2xl p-6 glow">
+            <div class="text-3xl font-bold gradient-text">3</div>
+            <div class="text-sm text-muted mt-2">Telegram бота</div>
+          </div>
+          <div class="glass rounded-2xl p-6 glow">
+            <div class="text-3xl font-bold gradient-text">1</div>
+            <div class="text-sm text-muted mt-2">SaaS-платформа</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="py-24 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16">
+        <span class="text-accent font-mono text-sm">Проекты</span>
+        <h2 class="text-3xl md:text-4xl font-bold mt-3">Что я построил</h2>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="glass rounded-2xl p-6 hover:bg-white/5 transition-all group">
+          <div class="w-12 h-12 rounded-xl bg-cyan-500/20 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">🤖</div>
+          <h3 class="text-xl font-semibold mb-2">BotForge SaaS</h3>
+          <p class="text-slate-400 text-sm mb-4">Платформа для управления Telegram-ботами. Мультитенантность, интеграции, аналитика.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs px-2 py-1 rounded bg-white/5 text-muted">React</span>
+            <span class="text-xs px-2 py-1 rounded bg-white/5 text-muted">Docker</span>
+            <span class="text-xs px-2 py-1 rounded bg-white/5 text-muted">Telegram API</span>
+          </div>
+        </div>
+        <div class="glass rounded-2xl p-6 hover:bg-white/5 transition-all group">
+          <div class="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">💅</div>
+          <h3 class="text-xl font-semibold mb-2">Nail Master Landing</h3>
+          <p class="text-slate-400 text-sm mb-4">Премиальный лендинг для мастера маникюра с темной темой и анимацией частиц.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs px-2 py-1 rounded bg-white/5 text-muted">HTML</span>
+            <span class="text-xs px-2 py-1 rounded bg-white/5 text-muted">Tailwind</span>
+            <span class="text-xs px-2 py-1 rounded bg-white/5 text-muted">Canvas</span>
+          </div>
+        </div>
+        <div class="glass rounded-2xl p-6 hover:bg-white/5 transition-all group">
+          <div class="w-12 h-12 rounded-xl bg-pink-500/20 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">🤖</div>
+          <h3 class="text-xl font-semibold mb-2">Telegram Боты</h3>
+          <p class="text-slate-400 text-sm mb-4">@HermesStudy_bot, @DebiHackBot, @DealBot63_bot — автоматизация, сообщества, продажи.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs px-2 py-1 rounded bg-white/5 text-muted">Python</span>
+            <span class="text-xs px-2 py-1 rounded bg-white/5 text-muted">Node.js</span>
+            <span class="text-xs px-2 py-1 rounded bg-white/5 text-muted">Bots</span>
+          </div>
+        </div>
+        <div class="glass rounded-2xl p-6 hover:bg-white/5 transition-all group">
+          <div class="w-12 h-12 rounded-xl bg-emerald-500/20 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">🌐</div>
+          <h3 class="text-xl font-semibold mb-2">OmniRoute</h3>
+          <p class="text-slate-400 text-sm mb-4">Роутер AI-запросов между разными провайдерами моделей. Оптимизация затрат и доступности.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs px-2 py-1 rounded bg-white/5 text-muted">API</span>
+            <span class="text-xs px-2 py-1 rounded bg-white/5 text-muted">LLM</span>
+            <span class="text-xs px-2 py-1 rounded bg-white/5 text-muted">Proxy</span>
+          </div>
+        </div>
+        <div class="glass rounded-2xl p-6 hover:bg-white/5 transition-all group">
+          <div class="w-12 h-12 rounded-xl bg-amber-500/20 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">🛡️</div>
+          <h3 class="text-xl font-semibold mb-2">Debi Toolkit</h3>
+          <p class="text-slate-400 text-sm mb-4">Инструменты для пентестинга, исследований и автоматизации безопасности.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs px-2 py-1 rounded bg-white/5 text-muted">Security</span>
+            <span class="text-xs px-2 py-1 rounded bg-white/5 text-muted">Research</span>
+            <span class="text-xs px-2 py-1 rounded bg-white/5 text-muted">Automation</span>
+          </div>
+        </div>
+        <div class="glass rounded-2xl p-6 hover:bg-white/5 transition-all group">
+          <div class="w-12 h-12 rounded-xl bg-rose-500/20 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">⚙️</div>
+          <h3 class="text-xl font-semibold mb-2">DevOps Автomation</h3>
+          <p class="text-slate-400 text-sm mb-4">Docker-контейнеры, CI/CD пайплайны, деплой на GitHub Pages и собственные сервера.</p>
+          <div class="flex flex-wrap gap-2">
+            <span class="text-xs px-2 py-1 rounded bg-white/5 text-muted">Docker</span>
+            <span class="text-xs px-2 py-1 rounded bg-white/5 text-muted">CI/CD</span>
+            <span class="text-xs px-2 py-1 rounded bg-white/5 text-muted">GitHub</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="py-24 px-6">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-16">
+        <span class="text-accent font-mono text-sm">Скиллы</span>
+        <h2 class="text-3xl md:text-4xl font-bold mt-3">Стек и инструменты</h2>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="glass rounded-xl p-4 text-center hover:border-cyan-500/30 transition-colors">
+          <div class="text-2xl mb-2">⚛️</div>
+          <div class="font-medium">React</div>
+        </div>
+        <div class="glass rounded-xl p-4 text-center hover:border-cyan-500/30 transition-colors">
+          <div class="text-2xl mb-2">🦶</div>
+          <div class="font-medium">Vite</div>
+        </div>
+        <div class="glass rounded-xl p-4 text-center hover:border-cyan-500/30 transition-colors">
+          <div class="text-2xl mb-2">🐳</div>
+          <div class="font-medium">Docker</div>
+        </div>
+        <div class="glass rounded-xl p-4 text-center hover:border-cyan-500/30 transition-colors">
+          <div class="text-2xl mb-2">🐍</div>
+          <div class="font-medium">Python</div>
+        </div>
+        <div class="glass rounded-xl p-4 text-center hover:border-cyan-500/30 transition-colors">
+          <div class="text-2xl mb-2">📱</div>
+          <div class="font-medium">Telegram API</div>
+        </div>
+        <div class="glass rounded-xl p-4 text-center hover:border-cyan-500/30 transition-colors">
+          <div class="text-2xl mb-2">🌐</div>
+          <div class="font-medium">Node.js</div>
+        </div>
+        <div class="glass rounded-xl p-4 text-center hover:border-cyan-500/30 transition-colors">
+          <div class="text-2xl mb-2">🎨</div>
+          <div class="font-medium">Tailwind</div>
+        </div>
+        <div class="glass rounded-xl p-4 text-center hover:border-cyan-500/30 transition-colors">
+          <div class="text-2xl mb-2">☁️</div>
+          <div class="font-medium">GitHub Pages</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-24 px-6">
+    <div class="max-w-3xl mx-auto glass rounded-3xl p-8 md:p-12 text-center">
+      <span class="text-accent font-mono text-sm">Контакты</span>
+      <h2 class="text-3xl md:text-4xl font-bold mt-3 mb-4">Давайте работать вместе</h2>
+      <p class="text-slate-400 mb-8">Открыт к проектам, коллаборациям и обсуждению идей.</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+        <a href="https://t.me/your_telegram" target="_blank" class="px-8 py-3 bg-gradient-to-r from-cyan-500 to-purple-500 text-white font-medium rounded-lg hover:opacity-90 transition-opacity">
+          Telegram
+        </a>
+        <a href="https://github.com/kelf2009-801" target="_blank" class="px-8 py-3 glass text-white font-medium rounded-lg hover:bg-white/5 transition-all">
+          GitHub
+        </a>
+      </div>
+      <p class="text-sm text-muted font-mono">hello@andrey.dev</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-8 px-6 border-t border-white/5">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+      <div class="font-mono text-sm text-muted">andrey.dev © 2026</div>
+      <div class="flex gap-6 text-sm text-muted">
+        <a href="https://t.me/your_telegram" class="hover:text-white transition-colors">Telegram</a>
+        <a href="https://github.com/kelf2009-801" class="hover:text-white transition-colors">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Typing effect
+    const texts = ['Founder', 'Lead Engineer', 'SaaS Builder', 'Telegram Expert'];
+    let textIndex = 0;
+    let charIndex = 0;
+    let isDeleting = false;
+    const typingElement = document.getElementById('typing');
+
+    function type() {
+      const currentText = texts[textIndex];
+      if (isDeleting) {
+        typingElement.textContent = currentText.substring(0, charIndex - 1);
+        charIndex--;
+      } else {
+        typingElement.textContent = currentText.substring(0, charIndex + 1);
+        charIndex++;
+      }
+
+      if (!isDeleting && charIndex === currentText.length) {
+        isDeleting = true;
+        setTimeout(type, 2000);
+      } else if (isDeleting && charIndex === 0) {
+        isDeleting = false;
+        textIndex = (textIndex + 1) % texts.length;
+        setTimeout(type, 500);
+      } else {
+        setTimeout(type, isDeleting ? 50 : 100);
+      }
+    }
+    type();
+  </script>
+</body>
+</html>
